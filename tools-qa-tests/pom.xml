@@ -6,8 +6,8 @@
         <artifactId>tools-qa</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-    <artifactId>tools-qa-tests</artifactId>
 
+    <artifactId>tools-qa-tests</artifactId>
     <name>tools-qa-tests</name>
 
     <dependencies>
