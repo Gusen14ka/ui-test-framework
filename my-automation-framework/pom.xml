@@ -11,10 +11,11 @@
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
-    <testng.version>7.12.0</testng.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <selenium.version>4.45.0</selenium.version>
+    <testng.version>7.12.0</testng.version>
+    <jackson.version>3.2.1</jackson.version>
   </properties>
 
   <dependencies>
@@ -22,6 +23,13 @@
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
       <version>${selenium.version}</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
       <scope>compile</scope>
     </dependency>
 
