@@ -16,6 +16,7 @@
     <selenium.version>4.45.0</selenium.version>
     <testng.version>7.12.0</testng.version>
     <jackson.version>3.2.1</jackson.version>
+    <lombok.version>1.18.46</lombok.version>
   </properties>
 
   <dependencies>
@@ -38,6 +39,13 @@
       <artifactId>testng</artifactId>
       <version>${testng.version}</version>
       <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>compile</scope>
     </dependency>
   </dependencies>
 </project>
