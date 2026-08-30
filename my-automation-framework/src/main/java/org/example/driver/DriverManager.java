@@ -5,21 +5,22 @@ import org.openqa.selenium.WebDriver;
 
 @Getter
 public class DriverManager {
-    private static DriverManager instance;
 
-    private WebDriver driver;
+    private static WebDriver driver;
 
-    public static DriverManager getInstance() {
-        if (instance == null) {
-            instance = new DriverManager();
+    public static WebDriver getDriver() {
+        if (driver == null) {
+            driver = DriverFactory.create();
         }
-        return instance;
+        return driver;
     }
 
-    public void quite() {
-        if (instance != null) {
-            instance.driver.quit();
-            instance = null;
+    private DriverManager() { }
+
+    public static void quite() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
         }
     }
 }
