@@ -30,4 +30,8 @@ public final class WaitHelper {
         return getWait().until(ExpectedConditions
                 .visibilityOfElementLocated(locator));
     }
+
+    public static void waitForAlert() {
+        getWait().until(ExpectedConditions.alertIsPresent());
+    }
 }
