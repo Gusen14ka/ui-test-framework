@@ -22,11 +22,11 @@ public class MenuForm extends BaseForm {
         option.click();
     }
 
-    public void openAlertsForm() {
+    public void openAlertsPage() {
         clickOption(alertsFrameWindowsHeader, alertsButton);
     }
 
-    public void openNestedFramesForm() {
-        clickOption(nestedFramesButton, nestedFramesButton);
+    public void openNestedFramesPage() {
+        clickOption(alertsFrameWindowsHeader, nestedFramesButton);
     }
 }

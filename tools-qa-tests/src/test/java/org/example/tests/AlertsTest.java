@@ -18,11 +18,11 @@ public class AlertsTest implements BaseTest {
 
         mainPage.clickAlertsFrameAndWindowsButton();
 
-        MenuForm widgetPage = new MenuForm();
-        Assert.assertTrue(widgetPage.isIdentified(),
-                "Widget form is not opened");
+        MenuForm menuForm = new MenuForm();
+        Assert.assertTrue(menuForm.isIdentified(),
+                "Menu form is not opened");
 
-        widgetPage.openAlertsForm();
+        menuForm.openAlertsPage();
         AlertsPage alertsPage =  new AlertsPage();
         Assert.assertTrue(alertsPage.isIdentified(),
                 "Alerts page is not opened");
