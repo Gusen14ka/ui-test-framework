@@ -1,4 +1,4 @@
-package org.example;
+package org.example.tests;
 
 import org.example.config.ConfigManager;
 import org.example.driver.DriverManager;
