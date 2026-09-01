@@ -1,0 +1,9 @@
+{
+  "alertsTestSchema": {
+    "alertText": "You clicked a button",
+    "confirmAlertText": "Do you confirm action?",
+    "confirmAlertResultText": "You selected Ok",
+    "promptAlertText": "Please enter your name",
+    "promptLength": 5
+  }
+}
