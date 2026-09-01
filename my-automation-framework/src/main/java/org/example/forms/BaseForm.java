@@ -1,6 +1,6 @@
 package org.example.forms;
 
-import org.example.elements.Button;
+import org.example.elements.TextElement;
 
 public abstract class BaseForm {
     protected final String locator;
@@ -12,6 +12,7 @@ public abstract class BaseForm {
     }
 
     public boolean isIdentified() {
-        return new Button(locator, name).isPresent();
+        return new TextElement(locator, name).isPresent();
     }
+
 }
