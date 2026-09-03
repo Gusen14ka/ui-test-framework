@@ -16,7 +16,7 @@ public class AlertsPage extends BaseForm {
     private final MenuForm menuForm = new MenuForm();
 
     public AlertsPage() {
-        super("//*[@id='javascriptAlertsWrapper']", "Alerts Form");
+        super("//*[@id='javascriptAlertsWrapper']", "Alerts page");
     }
 
     public void clickAlertButton() {
