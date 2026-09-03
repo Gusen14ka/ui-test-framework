@@ -9,7 +9,8 @@ public class MenuForm extends BaseForm {
 
     private final TextElement alertsFrameWindowsHeader = new TextElement(alertsFrameWindowsHeaderLocator, "Alerts Frame and Windows Header");
     private final TextElement alertsButton = new TextElement("//a[contains(@href, 'alerts')]", "Alerts button");
-    private final TextElement nestedFramesButton = new TextElement("//a[contains(@href, 'nestedframes')", "Nested Frames button");
+    private final TextElement nestedFramesButton = new TextElement("//a[contains(@href, 'nestedframes')]", "Nested Frames button");
+    private final TextElement framesButton = new TextElement("//a[contains(@href, 'frames')]", "Frames button");
 
     public MenuForm() {
         super(alertsFrameWindowsHeaderLocator, "Widget Page");
@@ -28,5 +29,9 @@ public class MenuForm extends BaseForm {
 
     public void openNestedFramesPage() {
         clickOption(alertsFrameWindowsHeader, nestedFramesButton);
+    }
+
+    public void openFramesPage() {
+        clickOption(alertsFrameWindowsHeader, framesButton);
     }
 }
