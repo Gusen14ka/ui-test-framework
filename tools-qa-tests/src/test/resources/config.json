@@ -2,6 +2,7 @@
   "baseUrl": "https://demoqa.com/",
   "timeout": 15,
   "browser": "chrome",
+  "randomStringLength": 5,
 
   "chromeSchema": {
     "arguments": [

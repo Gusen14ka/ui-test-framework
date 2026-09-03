@@ -17,6 +17,7 @@ public class ConfigManager {
     private String baseUrl;
     private int timeout;
     private String browser;
+    private int randomStringLength;
     private ChromeSchema chromeSchema;
     private FirefoxSchema firefoxSchema;
 
