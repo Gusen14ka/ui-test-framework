@@ -18,10 +18,6 @@ public abstract class BaseElement {
         this.name = name;
     }
 
-    public void waitForDisplayed() {
-        WaitHelper.untilVisibilityOfElement(locator);
-    }
-
     public boolean isPresent() {
         try {
             WaitHelper.untilPresenceOfElement(locator);
@@ -40,5 +36,9 @@ public abstract class BaseElement {
         WebElement element = WaitHelper.untilPresenceOfElement(locator);
         JsHelper.scrollToElement(element);
         WaitHelper.untilElementToBeClickable(locator).click();
+    }
+
+    protected  WebElement getVisibleElement() {
+        return WaitHelper.untilVisibilityOfElement(locator);
     }
 }
