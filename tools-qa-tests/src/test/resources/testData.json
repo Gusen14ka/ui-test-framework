@@ -3,12 +3,40 @@
     "alertText": "You clicked a button",
     "confirmAlertText": "Do you confirm action?",
     "confirmAlertResultText": "You selected Ok",
-    "promptAlertText": "Please enter your name",
-    "promptLength": 5
+    "promptAlertText": "Please enter your name"
   },
 
   "iframeTestSchema": {
     "parentFrameText": "Parent frame",
     "childFrameText": "Child Iframe"
+  },
+
+  "tablesTestSchemas": {
+    "columns": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "age": "Age",
+      "salary": "Salary",
+      "department": "Department"
+    },
+    "rows": [
+      {
+        "firstName": "Jon",
+        "lastName": "Snow",
+        "email": "knownothing@gmail.com",
+        "age": 30,
+        "salary": 3000,
+        "department": "alpha"
+      },
+      {
+        "firstName": "Buttercup",
+        "lastName": "Cumbersnatch",
+        "email": "BudapestCandygram@mail.ru",
+        "age": 41,
+        "salary": 2000,
+        "department": "beta"
+      }
+    ]
   }
 }
