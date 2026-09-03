@@ -3,6 +3,7 @@ package org.example.data;
 import lombok.AccessLevel;
 import lombok.Getter;
 import org.example.data.schemas.AlertsTestSchema;
+import org.example.data.schemas.IframeTestSchema;
 import org.example.utils.JsonUtility;
 
 @Getter
@@ -14,6 +15,7 @@ public class TestData {
     private static TestData testData;
 
     private AlertsTestSchema alertsTestSchema;
+    private IframeTestSchema iframeTestSchema;
 
     private TestData(){
         JsonUtility.readTo(this, DATA_FILE_PATH);
