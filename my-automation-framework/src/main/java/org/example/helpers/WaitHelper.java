@@ -34,4 +34,8 @@ public final class WaitHelper {
     public static void waitForAlert() {
         getWait().until(ExpectedConditions.alertIsPresent());
     }
+
+    public static void waitForInvisibilityOfElement(By locator) {
+        getWait().until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
 }
