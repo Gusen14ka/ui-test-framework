@@ -5,12 +5,18 @@ import org.example.elements.TextElement;
 import org.example.forms.BaseForm;
 
 public class MenuForm extends BaseForm {
-    private static final String alertsFrameWindowsHeaderLocator = "//a[contains(@href, 'alerts')]//ancestor::*[@class='element-group']//*[@class='group-header']";
+    private static final String ACCORDION_OPTION_TEMPLATE = "//a[contains(@href,'%s')]";
+    private static final String ACCORDION_HEADER_TEMPLATE = "%s//ancestor::*[@class='element-group']//*[@class='group-header']".formatted(ACCORDION_OPTION_TEMPLATE);
+    private static final String alertsFrameWindowsHeaderLocator = String.format(ACCORDION_HEADER_TEMPLATE, "alerts");
 
     private final TextElement alertsFrameWindowsHeader = new TextElement(alertsFrameWindowsHeaderLocator, "Alerts Frame and Windows Header");
-    private final TextElement alertsButton = new TextElement("//a[contains(@href, 'alerts')]", "Alerts button");
-    private final TextElement nestedFramesButton = new TextElement("//a[contains(@href, 'nestedframes')]", "Nested Frames button");
-    private final TextElement framesButton = new TextElement("//a[contains(@href, 'frames')]", "Frames button");
+    private final TextElement alertsButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "alerts"), "Alerts button");
+    private final TextElement nestedFramesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "nestedframes"), "Nested Frames button");
+    private final TextElement framesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "frames"), "Frames button");
+
+    private final TextElement elementsHeader = new TextElement(String.format(ACCORDION_HEADER_TEMPLATE, "webtables"), "Elements Header");
+    private final TextElement webTablesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "webtables"), "Web tables button");
+
 
     public MenuForm() {
         super(alertsFrameWindowsHeaderLocator, "Widget Page");
@@ -33,5 +39,9 @@ public class MenuForm extends BaseForm {
 
     public void openFramesPage() {
         clickOption(alertsFrameWindowsHeader, framesButton);
+    }
+
+    public void openWebTablesPage() {
+        clickOption(elementsHeader, webTablesButton);
     }
 }
