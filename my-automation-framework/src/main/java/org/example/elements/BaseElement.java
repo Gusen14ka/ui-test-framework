@@ -1,6 +1,7 @@
 package org.example.elements;
 
 import org.example.driver.DriverManager;
+import org.example.helpers.JsHelper;
 import org.example.helpers.WaitHelper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
@@ -36,6 +37,8 @@ public abstract class BaseElement {
     }
 
     public void click() {
+        WebElement element = WaitHelper.untilPresenceOfElement(locator);
+        JsHelper.scrollToElement(element);
         WaitHelper.untilElementToBeClickable(locator).click();
     }
 }
