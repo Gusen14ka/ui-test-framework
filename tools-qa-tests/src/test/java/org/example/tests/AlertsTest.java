@@ -1,10 +1,11 @@
 package org.example.tests;
 
 import org.example.data.TestData;
+import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.AlertsPage;
 import org.example.pageobjects.pages.MainPage;
-import org.example.pageobjects.forms.MenuForm;
 import org.example.helpers.AlertHelper;
+import org.example.pageobjects.pages.MenuPage;
 import org.example.utils.RandomUtility;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -18,7 +19,11 @@ public class AlertsTest implements BaseTest {
 
         mainPage.clickAlertsFrameAndWindowsButton();
 
-        MenuForm menuForm = new MenuForm();
+        MenuPage menuPage = new MenuPage();
+        Assert.assertTrue(menuPage.isIdentified(),
+                "Menu page is not opened");
+
+        MenuForm menuForm = menuPage.getMenuForm();
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
@@ -58,7 +63,7 @@ public class AlertsTest implements BaseTest {
         Assert.assertEquals(AlertHelper.getAlertText(),
                 data.promptAlertText(), "Prompt alert's text is incorrect");
 
-        String prompt = RandomUtility.getRandomString(data.promptLength());
+        String prompt = RandomUtility.getRandomString();
         AlertHelper.enterTextToAlert(prompt);
         AlertHelper.clickAcceptAlertButton();
         Assert.assertFalse(AlertHelper.isAlertPresent(),

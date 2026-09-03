@@ -4,6 +4,7 @@ import org.example.data.TestData;
 import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.FramesPage;
 import org.example.pageobjects.pages.MainPage;
+import org.example.pageobjects.pages.MenuPage;
 import org.example.pageobjects.pages.NestedFramesPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -18,7 +19,11 @@ public class IframeTest implements BaseTest {
 
         mainPage.clickAlertsFrameAndWindowsButton();
 
-        MenuForm menuForm = new MenuForm();
+        MenuPage menuPage = new MenuPage();
+        Assert.assertTrue(menuPage.isIdentified(),
+                "Menu page is not opened");
+
+        MenuForm menuForm = menuPage.getMenuForm();
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
@@ -29,10 +34,13 @@ public class IframeTest implements BaseTest {
 
         var data = TestData.getInstance().getIframeTestSchema();
 
-        Assert.assertTrue(nestedFramesPage.isTextOnPage(data.parentFrameText()),
-                "Parent frame text is not on page");
-        Assert.assertTrue(nestedFramesPage.isTextOnPage(data.childFrameText()),
-                "Child frame text is not on page");
+        String parentFrameText = nestedFramesPage.getParentFrameText();
+        Assert.assertTrue(parentFrameText.contains(data.parentFrameText()),
+                "Text '%s' is not on page".formatted(data.parentFrameText()));
+
+        String childFrameText = nestedFramesPage.getChildFrameText();
+        Assert.assertTrue(childFrameText.contains(data.childFrameText()),
+                "Text '%s' is not on page".formatted(data.childFrameText()));
 
         menuForm.openFramesPage();
         FramesPage framesPage = new FramesPage();
