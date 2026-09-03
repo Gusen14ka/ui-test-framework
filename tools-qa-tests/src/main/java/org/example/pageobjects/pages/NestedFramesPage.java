@@ -6,21 +6,21 @@ import org.openqa.selenium.By;
 
 public class NestedFramesPage extends BaseForm {
     private final By parentFrameLocator = By.id("frame1");
-    private final By parentTextLocator = By.tagName("body");
+    private final By frameTextLocator = By.tagName("body");
     private final By childFrameLocator = By.tagName("iframe");
-    private final By childTextLocator = By.tagName("body");
 
     public NestedFramesPage() {
-        super("//*[@id='frame1Wrapper']", "Nested Frames page");
+        super("//*[@class='text-center' and contains(text(), 'Nested')]", "Nested Frames page");
     }
 
-    public boolean isTextOnPage(String text) {
-        String parentText = FramesHelper.getTextFromElementFromFrame(parentFrameLocator, parentTextLocator);
+    public String getParentFrameText() {
+        return FramesHelper.getTextFromElementFromFrame(parentFrameLocator, frameTextLocator);
+    }
 
+    public String getChildFrameText() {
         FramesHelper.switchToFrame(parentFrameLocator);
-        String childText = FramesHelper.getTextFromElementFromFrame(childFrameLocator, childTextLocator);
+        String childText = FramesHelper.getTextFromElementFromFrame(childFrameLocator, frameTextLocator);
         FramesHelper.switchDefaultContent();
-
-        return parentText.contains(text) || childText.contains(text);
+        return childText;
     }
 }
