@@ -2,19 +2,26 @@ package org.example.tests;
 
 
 import org.example.helpers.TabHelper;
+import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class HandlesTest implements BaseTest {
+    private static final String LOG_NAME = "Handles Test";
+
     @Test
     public void handlesTest()
     {
+        Log.write(LOG_NAME, "Start testing");
+
+        Log.write(LOG_NAME, "Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
+        Log.write(LOG_NAME, "Opening Browser Windows page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -30,6 +37,7 @@ public class HandlesTest implements BaseTest {
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
 
+        Log.write(LOG_NAME, "Opening new Tab");
         TabHelper.captureHandles();
         browserWindowsPage.clickNewTabButton();
         TabHelper.switchToNewTab();
@@ -38,22 +46,26 @@ public class HandlesTest implements BaseTest {
         Assert.assertTrue(samplePage.isIdentified(),
                 "Sample page is not opened");
 
+        Log.write(LOG_NAME, "Closing new Tab");
         TabHelper.closeCurrentTab();
         TabHelper.switchToPreviousTab();
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
 
+        Log.write(LOG_NAME, "Opening Links page");
         menuForm.openLinksPage();
         LinksPage linksPage = new LinksPage();
         Assert.assertTrue(linksPage.isIdentified(),
                 "Links page is not opened");
 
+        Log.write(LOG_NAME, "Clicking Home link");
         TabHelper.captureHandles();
         linksPage.clickHomeLink();
         TabHelper.switchToNewTab();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
+        Log.write(LOG_NAME, "Returning to previous tab");
         TabHelper.switchToPreviousTab();
         Assert.assertTrue(linksPage.isIdentified(),
                 "Links page is not opened");

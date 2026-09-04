@@ -1,6 +1,7 @@
 package org.example.tests;
 
 import org.example.data.TestData;
+import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.AlertsPage;
 import org.example.pageobjects.pages.MainPage;
@@ -11,12 +12,18 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class AlertsTest implements BaseTest {
+    private static final String LOG_NAME = "Alerts Test";
+
     @Test
     public void alertsTest() {
+        Log.write(LOG_NAME, "Start testing");
+
+        Log.write(LOG_NAME, "Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
+        Log.write(LOG_NAME, "Opening Alerts page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -34,6 +41,7 @@ public class AlertsTest implements BaseTest {
 
         var data = TestData.getInstance().getAlertsTestSchema();
 
+        Log.write(LOG_NAME, "Testing common alert");
         alertsPage.clickAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Alert is not present");
@@ -44,6 +52,7 @@ public class AlertsTest implements BaseTest {
         Assert.assertFalse(AlertHelper.isAlertPresent(),
                 "Alert is still present");
 
+        Log.write(LOG_NAME, "Testing confirm alert");
         alertsPage.clickConfirmAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Confirm alert is not present");
@@ -57,6 +66,7 @@ public class AlertsTest implements BaseTest {
         Assert.assertEquals(alertsPage.getConfirmResult(),
                 data.confirmAlertResultText(), "Confirm alert result's text is incorrect");
 
+        Log.write(LOG_NAME, "Testing prompt alert");
         alertsPage.clickPromptAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Prompt alert is not present");

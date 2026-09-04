@@ -1,10 +1,12 @@
 package org.example.utils;
 
 import org.example.config.ConfigManager;
+import org.example.logger.Log;
 
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class RandomUtility {
+    private static final String LOG_NAME = "Random Utility";
     private static final String EN_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String DIGITS = "0123456789";
 
@@ -14,6 +16,7 @@ public final class RandomUtility {
     }
 
     public static String getRandomString(int length) {
+        Log.write(LOG_NAME, "Getting random string");
         String chars = EN_LETTERS +  DIGITS;
         return ThreadLocalRandom.current()
                 .ints(length, 0, chars.length())
@@ -23,6 +26,7 @@ public final class RandomUtility {
     }
 
     public static int  getRandomInt(int min, int max) {
+        Log.write(LOG_NAME, "Getting random number");
         return ThreadLocalRandom.current().nextInt(min, max + 1);
     }
 }

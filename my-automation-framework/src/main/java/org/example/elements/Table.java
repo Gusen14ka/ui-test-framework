@@ -1,5 +1,6 @@
 package org.example.elements;
 
+import org.example.logger.Log;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -11,6 +12,7 @@ public class Table extends BaseElement {
     }
 
     public List<String> getHeaders() {
+        Log.write(name, "Get headers");
         return getVisibleElement()
                 .findElements(By.xpath(".//thead/tr/th"))
                 .stream()
@@ -19,6 +21,7 @@ public class Table extends BaseElement {
     }
 
     public List<List<String>> getRows() {
+        Log.write(name, "Get rows");
         return getVisibleElement()
                 .findElements(By.xpath(".//tbody/tr"))
                 .stream()
@@ -30,6 +33,7 @@ public class Table extends BaseElement {
     }
 
     public int getRowCount() {
+        Log.write(name, "Get row count");
         return getVisibleElement()
                 .findElements(By.xpath(".//tbody/tr"))
                 .size();

@@ -8,7 +8,11 @@ public final class Log {
 
     private Log() {}
 
-    public static void write (LogLevel level, String name, String message) {
+    public static void write(LogLevel level, String name, String message) {
         level.write(logger, "[%s] [%s]".formatted(name, message));
+    }
+
+    public static void write(String name, String message) {
+        write(LogLevel.INFO, name, message);
     }
 }

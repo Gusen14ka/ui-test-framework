@@ -1,6 +1,7 @@
 package org.example.tests;
 
 import org.example.data.TestData;
+import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.FramesPage;
 import org.example.pageobjects.pages.MainPage;
@@ -10,13 +11,18 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class IframeTest implements BaseTest {
+    private static final String LOG_NAME = "Iframe Test";
     @Test
     public void testIframeTest()
     {
+        Log.write(LOG_NAME, "Start testing");
+
+        Log.write(LOG_NAME, "Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
+        Log.write(LOG_NAME, "Opening Nested Frames page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -34,6 +40,7 @@ public class IframeTest implements BaseTest {
 
         var data = TestData.getInstance().getIframeTestSchema();
 
+        Log.write(LOG_NAME, "Testing Nested Frames page");
         String parentFrameText = nestedFramesPage.getParentFrameText();
         Assert.assertTrue(parentFrameText.contains(data.parentFrameText()),
                 "Text '%s' is not on page".formatted(data.parentFrameText()));
@@ -42,6 +49,7 @@ public class IframeTest implements BaseTest {
         Assert.assertTrue(childFrameText.contains(data.childFrameText()),
                 "Text '%s' is not on page".formatted(data.childFrameText()));
 
+        Log.write(LOG_NAME, "Testing Frames page");
         menuForm.openFramesPage();
         FramesPage framesPage = new FramesPage();
         Assert.assertTrue(framesPage.isIdentified(),

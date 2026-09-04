@@ -1,11 +1,13 @@
 package org.example.helpers;
 
 import org.example.driver.DriverManager;
+import org.example.logger.Log;
 import org.openqa.selenium.NoSuchWindowException;
 
 import java.util.*;
 
 public final class TabHelper {
+    private static final String LOG_NAME = "Tab Helper";
 
     private static final List<String> HISTORY = new ArrayList<>();
     private static int currentIndex = -1;
@@ -14,10 +16,12 @@ public final class TabHelper {
     private TabHelper() {}
 
     public static void captureHandles() {
+        Log.write(LOG_NAME, "Capturing handles");
         handlesBeforeOpen = DriverManager.getDriver().getWindowHandles();
     }
 
     public static void switchToNewTab() {
+        Log.write(LOG_NAME, "Switching to new tab");
         String currentHandle = DriverManager.getDriver().getWindowHandle();
         String newHandle = waitForNewHandle(handlesBeforeOpen);
 
@@ -28,10 +32,12 @@ public final class TabHelper {
     }
 
     public static void closeCurrentTab() {
+        Log.write(LOG_NAME, "Closing current tab");
         DriverManager.getDriver().close();
     }
 
     public static void switchToPreviousTab() {
+        Log.write(LOG_NAME, "Switching to previous tab");
         if (currentIndex <= 0) {
             throw new NoSuchWindowException("Tab history is empty");
         }
@@ -40,6 +46,7 @@ public final class TabHelper {
     }
 
     public static void reset() {
+        Log.write(LOG_NAME, "Resetting tab history");
         HISTORY.clear();
         currentIndex = -1;
         handlesBeforeOpen = Set.of();
@@ -61,6 +68,6 @@ public final class TabHelper {
             return current.stream()
                     .findFirst()
                     .orElse(null);
-        });
+        }, "new handle");
     }
 }
