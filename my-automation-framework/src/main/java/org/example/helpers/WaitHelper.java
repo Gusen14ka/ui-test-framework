@@ -4,6 +4,7 @@ import org.example.config.ConfigManager;
 import org.example.driver.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -37,5 +38,9 @@ public final class WaitHelper {
 
     public static void waitForInvisibilityOfElement(By locator) {
         getWait().until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
+    public static <T> T until(ExpectedCondition<T> condition) {
+        return getWait().until(condition);
     }
 }
