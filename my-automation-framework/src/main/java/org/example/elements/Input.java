@@ -1,9 +1,8 @@
 package org.example.elements;
 
 import org.example.logger.Log;
-import org.openqa.selenium.WebElement;
 
-public class Input extends BaseElement implements HasValue {
+public class Input extends BaseElement implements Typeable, HasValue<String> {
     public Input(String locator, String name) {
         super(locator, name);
     }
@@ -17,9 +16,7 @@ public class Input extends BaseElement implements HasValue {
 
     @Override
     public void setValue(String value) {
-        Log.write(name, "Set value");
-        WebElement element = getVisibleElement();
-        element.clear();
-        element.sendKeys(value);
+        clear();
+        sendKeys(value);
     }
 }
