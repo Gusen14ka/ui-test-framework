@@ -14,7 +14,7 @@ public class IframeTest implements BaseTest {
     private static final String LOG_NAME = "Iframe Test";
 
     @Test
-    public void testIframeTest() {
+    public void iframeTest() {
         Log.write(LOG_NAME, "Start testing");
 
         Log.write(LOG_NAME, "Opening Main page");

@@ -12,7 +12,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class SliderProgressBarTest implements BaseTest {
-    private static final String LOG_NAME = "Slider, Progress Вar Test";
+    private static final String LOG_NAME = "Slider, Progress Bar Test";
 
     @Test
     public void sliderProgressBarTest() {
