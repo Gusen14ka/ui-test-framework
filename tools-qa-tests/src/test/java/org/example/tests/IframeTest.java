@@ -54,7 +54,11 @@ public class IframeTest implements BaseTest {
         FramesPage framesPage = new FramesPage();
         Assert.assertTrue(framesPage.isIdentified(),
                 "Frames page is not opened");
-        Assert.assertTrue(framesPage.isTextInFramesTheSame(),
+        var upperFrameText = framesPage.getUpperFrameText();
+        var lowerFrameText = framesPage.getLowerFrameText();
+
+        Assert.assertEquals(upperFrameText,
+                lowerFrameText,
                 "Texts in frames are not the same");
 
     }
