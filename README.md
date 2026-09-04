@@ -45,6 +45,7 @@
 │
 └── tools-qa-tests/                      # Набор тестовых сценариев
    ├── pom.xml
+   ├── logs/autotest.log               # Файл с логами (создаётся автоматически)
    ├── src/main/java/org/example/
    │   ├── data/                       # Тестовые данные, схемы и конфигурации
    │   │   └── schemas/
