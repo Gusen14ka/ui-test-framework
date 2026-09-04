@@ -1,5 +1,6 @@
 package org.example.elements;
 
+import lombok.Getter;
 import org.example.driver.DriverManager;
 import org.example.helpers.JsHelper;
 import org.example.helpers.WaitHelper;
@@ -10,6 +11,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
+@Getter
 public abstract class BaseElement {
     protected final By locator;
     protected final String name;
@@ -45,4 +47,5 @@ public abstract class BaseElement {
     protected WebElement getVisibleElement() {
         return WaitHelper.untilVisibilityOfElement(locator);
     }
+
 }
