@@ -94,7 +94,7 @@ mvn test
 Запуск конкретного теста по имени класса:
 
 ```bash
-mvn -Dtest=AlertsTest test
+mvn -pl tools-qa-tests -am "-Dtest=<Название тестового класса>" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 Запуск только модуля с тестами:
