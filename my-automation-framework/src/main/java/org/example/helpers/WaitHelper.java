@@ -5,12 +5,14 @@ import org.example.driver.DriverManager;
 import org.example.logger.Log;
 import org.example.logger.LogLevel;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.function.Supplier;
 
 public final class WaitHelper {
     private static final String LOG_NAME = "Wait Helper";
@@ -52,5 +54,18 @@ public final class WaitHelper {
     public static <T> T until(ExpectedCondition<T> condition, String logMessage) {
         Log.write(LogLevel.DEBUG, LOG_NAME, "Waiting for %s".formatted(logMessage));
         return getWait().until(condition);
+    }
+
+    public static <T extends Comparable<? super T>> void untilValueReached(Supplier<T> currentValueSupplier,
+                                                                           T targetValue) {
+        long deadline = System.currentTimeMillis() + Duration.ofSeconds(ConfigManager.getInstance().getTimeout()).toMillis();
+
+        while (System.currentTimeMillis() < deadline) {
+            if (currentValueSupplier.get().compareTo(targetValue) >= 0) {
+                return;
+            }
+        }
+
+        throw new TimeoutException("Progress bar has not reached the target value");
     }
 }
