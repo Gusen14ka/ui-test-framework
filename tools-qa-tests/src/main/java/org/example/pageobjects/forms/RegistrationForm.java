@@ -37,7 +37,7 @@ public class RegistrationForm extends BaseForm {
     }
 
     public boolean isRegistrationFormClosed() {
-        try{
+        try {
             WaitHelper.waitForInvisibilityOfElement(By.xpath(identityLocator));
         } catch (TimeoutException e) {
             return false;

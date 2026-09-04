@@ -1,6 +1,5 @@
 package org.example.tests;
 
-
 import org.example.helpers.TabHelper;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
@@ -12,8 +11,7 @@ public class HandlesTest implements BaseTest {
     private static final String LOG_NAME = "Handles Test";
 
     @Test
-    public void handlesTest()
-    {
+    public void handlesTest() {
         Log.write(LOG_NAME, "Start testing");
 
         Log.write(LOG_NAME, "Opening Main page");

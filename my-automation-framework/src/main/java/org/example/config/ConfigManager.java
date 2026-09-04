@@ -21,14 +21,14 @@ public class ConfigManager {
     private ChromeSchema chromeSchema;
     private FirefoxSchema firefoxSchema;
 
-    public static ConfigManager getInstance(){
-        if(instance==null){
+    public static ConfigManager getInstance() {
+        if (instance == null) {
             instance = new ConfigManager();
         }
         return instance;
     }
 
-    private ConfigManager(){
+    private ConfigManager() {
         JsonUtility.readTo(this, CONFIG_FILE_PATH);
     }
 }

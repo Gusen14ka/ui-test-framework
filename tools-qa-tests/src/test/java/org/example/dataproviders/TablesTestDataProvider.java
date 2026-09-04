@@ -8,7 +8,7 @@ import java.util.List;
 
 public class TablesTestDataProvider {
 
-    @DataProvider(name="tablesTestData")
+    @DataProvider(name = "tablesTestData")
     public static Object[][] getTablesTestData() {
         List<RowTableTestSchema> tablesTestSchemas = TestData.getInstance().getTablesTestSchemas().rows();
 

@@ -12,9 +12,9 @@ import org.testng.annotations.Test;
 
 public class IframeTest implements BaseTest {
     private static final String LOG_NAME = "Iframe Test";
+
     @Test
-    public void testIframeTest()
-    {
+    public void testIframeTest() {
         Log.write(LOG_NAME, "Start testing");
 
         Log.write(LOG_NAME, "Opening Main page");

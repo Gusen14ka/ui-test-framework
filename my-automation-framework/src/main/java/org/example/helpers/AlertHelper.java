@@ -7,6 +7,7 @@ import org.openqa.selenium.NoAlertPresentException;
 
 public final class AlertHelper {
     private static final String LOG_NAME = "Alert Helper";
+
     public static boolean isAlertPresent() {
         Log.write(LOG_NAME, "Checking if alert present");
         try {

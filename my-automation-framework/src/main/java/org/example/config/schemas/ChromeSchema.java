@@ -4,4 +4,5 @@ import java.util.List;
 
 public record ChromeSchema(
         List<String> arguments
-) implements BrowserSchema { }
+) implements BrowserSchema {
+}

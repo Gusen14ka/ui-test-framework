@@ -1,6 +1,5 @@
 package org.example.browser;
 
-
 import org.example.browser.factories.BrowserFactory;
 import org.example.browser.factories.ChromeFactory;
 import org.example.browser.factories.FirefoxFactory;

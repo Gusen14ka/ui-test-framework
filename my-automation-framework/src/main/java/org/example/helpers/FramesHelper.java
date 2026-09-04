@@ -8,13 +8,13 @@ import org.openqa.selenium.WebElement;
 public final class FramesHelper {
     private static final String LOG_NAME = "Frames Helper";
 
-    public static void switchToFrame(By frame){
+    public static void switchToFrame(By frame) {
         Log.write(LOG_NAME, "Switching to other frame");
         WebElement element = DriverManager.getDriver().findElement(frame);
         DriverManager.getDriver().switchTo().frame(element);
     }
 
-    public static String getTextFromElementFromFrame(By frameLocator, By elementLocator){
+    public static String getTextFromElementFromFrame(By frameLocator, By elementLocator) {
         Log.write(LOG_NAME, "Get text from element in frame");
         switchToFrame(frameLocator);
         String result = DriverManager.getDriver().findElement(elementLocator).getText();

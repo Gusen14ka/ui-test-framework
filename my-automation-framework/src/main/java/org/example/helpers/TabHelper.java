@@ -13,7 +13,8 @@ public final class TabHelper {
     private static int currentIndex = -1;
     private static Set<String> handlesBeforeOpen = Set.of();
 
-    private TabHelper() {}
+    private TabHelper() {
+    }
 
     public static void captureHandles() {
         Log.write(LOG_NAME, "Capturing handles");

@@ -7,4 +7,5 @@ public record RowTableTestSchema(
         int age,
         int salary,
         String department
-) { }
+) {
+}

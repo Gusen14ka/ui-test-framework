@@ -7,4 +7,5 @@ public record ColumnTableTestSchema(
         String age,
         String salary,
         String department
-) { }
+) {
+}

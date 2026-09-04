@@ -6,7 +6,7 @@ import org.example.pageobjects.forms.MenuForm;
 
 @Getter
 public class MenuPage extends BaseForm {
-    private final MenuForm menuForm =  new MenuForm();
+    private final MenuForm menuForm = new MenuForm();
 
     public MenuPage() {
         super("//*[contains(text(), 'select')]", "Menu page");

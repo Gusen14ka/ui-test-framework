@@ -5,4 +5,5 @@ public record AlertsTestSchema(
         String confirmAlertText,
         String confirmAlertResultText,
         String promptAlertText
-) { }
+) {
+}

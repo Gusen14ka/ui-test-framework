@@ -17,9 +17,8 @@ public class TablesTest implements BaseTest {
     private static final String LOG_NAME = "Tables Test";
 
     @Test(dataProvider = "tablesTestData",
-    dataProviderClass = TablesTestDataProvider.class)
-    public void tablesTest(RowTableTestSchema data)
-    {
+            dataProviderClass = TablesTestDataProvider.class)
+    public void tablesTest(RowTableTestSchema data) {
         Log.write(LOG_NAME, "Start testing");
 
         Log.write(LOG_NAME, "Opening Main page");
@@ -72,7 +71,6 @@ public class TablesTest implements BaseTest {
         Assert.assertEquals(recordCountAfterDelete,
                 recordCountAfterAdd - 1,
                 "Records count did not change after deletion");
-
 
 
     }

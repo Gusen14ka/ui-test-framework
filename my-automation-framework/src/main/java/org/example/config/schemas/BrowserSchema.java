@@ -1,3 +1,4 @@
 package org.example.config.schemas;
 
-public interface BrowserSchema { }
+public interface BrowserSchema {
+}

@@ -1,6 +1,7 @@
 package org.example.data.schemas;
 
-public record IframeTestSchema (
+public record IframeTestSchema(
         String parentFrameText,
         String childFrameText
-){ }
+) {
+}

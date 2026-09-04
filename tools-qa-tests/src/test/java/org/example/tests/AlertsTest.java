@@ -1,11 +1,11 @@
 package org.example.tests;
 
 import org.example.data.TestData;
+import org.example.helpers.AlertHelper;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
 import org.example.pageobjects.pages.AlertsPage;
 import org.example.pageobjects.pages.MainPage;
-import org.example.helpers.AlertHelper;
 import org.example.pageobjects.pages.MenuPage;
 import org.example.utils.RandomUtility;
 import org.testng.Assert;
@@ -35,7 +35,7 @@ public class AlertsTest implements BaseTest {
                 "Menu form is not opened");
 
         menuForm.openAlertsPage();
-        AlertsPage alertsPage =  new AlertsPage();
+        AlertsPage alertsPage = new AlertsPage();
         Assert.assertTrue(alertsPage.isIdentified(),
                 "Alerts page is not opened");
 

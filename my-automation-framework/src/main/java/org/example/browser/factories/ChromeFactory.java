@@ -8,6 +8,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 public class ChromeFactory implements BrowserFactory<ChromeSchema> {
     private static final String LOG_NAME = "Chrome Factory";
+
     @Override
     public WebDriver create(ChromeSchema config) {
         Log.write(LOG_NAME, "Creating Chrome Driver");

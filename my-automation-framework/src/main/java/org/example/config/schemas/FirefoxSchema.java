@@ -6,4 +6,5 @@ import java.util.Map;
 public record FirefoxSchema(
         List<String> arguments,
         Map<String, String> preferences
-) implements BrowserSchema { }
+) implements BrowserSchema {
+}

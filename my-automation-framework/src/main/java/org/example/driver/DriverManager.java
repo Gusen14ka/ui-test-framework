@@ -15,7 +15,8 @@ public class DriverManager {
         return driver;
     }
 
-    private DriverManager() { }
+    private DriverManager() {
+    }
 
     public static void quite() {
         if (driver != null) {

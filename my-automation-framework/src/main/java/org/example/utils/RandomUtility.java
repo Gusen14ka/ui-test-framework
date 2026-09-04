@@ -17,7 +17,7 @@ public final class RandomUtility {
 
     public static String getRandomString(int length) {
         Log.write(LOG_NAME, "Getting random string");
-        String chars = EN_LETTERS +  DIGITS;
+        String chars = EN_LETTERS + DIGITS;
         return ThreadLocalRandom.current()
                 .ints(length, 0, chars.length())
                 .mapToObj(chars::charAt)
@@ -25,7 +25,7 @@ public final class RandomUtility {
                 .toString();
     }
 
-    public static int  getRandomInt(int min, int max) {
+    public static int getRandomInt(int min, int max) {
         Log.write(LOG_NAME, "Getting random number");
         return ThreadLocalRandom.current().nextInt(min, max + 1);
     }

@@ -42,7 +42,7 @@ public abstract class BaseElement {
         WaitHelper.untilElementToBeClickable(locator).click();
     }
 
-    protected  WebElement getVisibleElement() {
+    protected WebElement getVisibleElement() {
         return WaitHelper.untilVisibilityOfElement(locator);
     }
 }

@@ -19,12 +19,12 @@ public class TestData {
     private IframeTestSchema iframeTestSchema;
     private TablesTestSchema tablesTestSchemas;
 
-    private TestData(){
+    private TestData() {
         JsonUtility.readTo(this, DATA_FILE_PATH);
     }
 
-    public static TestData getInstance(){
-        if(testData == null){
+    public static TestData getInstance() {
+        if (testData == null) {
             testData = new TestData();
         }
         return testData;

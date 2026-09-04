@@ -8,6 +8,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 public class FirefoxFactory implements BrowserFactory<FirefoxSchema> {
     private static final String LOG_NAME = "Firefox Factory";
+
     @Override
     public WebDriver create(FirefoxSchema config) {
         Log.write(LOG_NAME, "Creating Firefox Driver");
