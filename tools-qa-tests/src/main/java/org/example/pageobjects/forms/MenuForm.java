@@ -13,9 +13,11 @@ public class MenuForm extends BaseForm {
     private final TextElement alertsButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "alerts"), "Alerts button");
     private final TextElement nestedFramesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "nestedframes"), "Nested Frames button");
     private final TextElement framesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "frames"), "Frames button");
+    private final TextElement browserWindowsButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "browser"), "Browser Windows button");
 
     private final TextElement elementsHeader = new TextElement(String.format(ACCORDION_HEADER_TEMPLATE, "webtables"), "Elements Header");
     private final TextElement webTablesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "webtables"), "Web tables button");
+    private final TextElement linksButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "links"), "Links button");
 
 
     public MenuForm() {
@@ -43,5 +45,13 @@ public class MenuForm extends BaseForm {
 
     public void openWebTablesPage() {
         clickOption(elementsHeader, webTablesButton);
+    }
+
+    public void openBrowserWindowsPage() {
+        clickOption(alertsFrameWindowsHeader, browserWindowsButton);
+    }
+
+    public void openLinksPage() {
+        clickOption(elementsHeader, linksButton);
     }
 }
