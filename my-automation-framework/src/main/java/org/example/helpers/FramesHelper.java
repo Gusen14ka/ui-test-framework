@@ -17,7 +17,7 @@ public final class FramesHelper {
     public static String getTextFromElementFromFrame(By frameLocator, By elementLocator) {
         Log.write(LOG_NAME, "Get text from element in frame");
         switchToFrame(frameLocator);
-        String result = DriverManager.getDriver().findElement(elementLocator).getText();
+        String result = WaitHelper.untilVisibilityOfElement(elementLocator).getText();
         switchDefaultContent();
         return result;
     }

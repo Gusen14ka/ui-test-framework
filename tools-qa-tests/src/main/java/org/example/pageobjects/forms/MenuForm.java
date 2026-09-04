@@ -19,6 +19,10 @@ public class MenuForm extends BaseForm {
     private final TextElement webTablesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "webtables"), "Web tables button");
     private final TextElement linksButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "links"), "Links button");
 
+    private final TextElement widgetsHeader = new TextElement(String.format(ACCORDION_HEADER_TEMPLATE, "slider"), "Widgets Header");
+    private final TextElement sliderButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "slider"), "Slider button");
+    private final TextElement progressBarButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "progress-bar"), "ProgressBar button");
+
 
     public MenuForm() {
         super(alertsFrameWindowsHeaderLocator, "Widget Page");
@@ -53,5 +57,13 @@ public class MenuForm extends BaseForm {
 
     public void openLinksPage() {
         clickOption(elementsHeader, linksButton);
+    }
+
+    public void openSliderPage() {
+        clickOption(widgetsHeader, sliderButton);
+    }
+
+    public void openProgressBarPage() {
+        clickOption(widgetsHeader, progressBarButton);
     }
 }

@@ -4,7 +4,9 @@ import org.example.driver.DriverManager;
 import org.example.logger.Log;
 import org.openqa.selenium.NoSuchWindowException;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 public final class TabHelper {
     private static final String LOG_NAME = "Tab Helper";
@@ -44,13 +46,6 @@ public final class TabHelper {
         }
         currentIndex--;
         DriverManager.getDriver().switchTo().window(HISTORY.get(currentIndex));
-    }
-
-    public static void reset() {
-        Log.write(LOG_NAME, "Resetting tab history");
-        HISTORY.clear();
-        currentIndex = -1;
-        handlesBeforeOpen = Set.of();
     }
 
     private static void recordVisit(String handle) {

@@ -25,6 +25,11 @@ public final class RandomUtility {
                 .toString();
     }
 
+    public static int getRandomInt() {
+        return getRandomInt(ConfigManager.getInstance().getRandomIntMin(),
+                ConfigManager.getInstance().getRandomIntMax());
+    }
+
     public static int getRandomInt(int min, int max) {
         Log.write(LOG_NAME, "Getting random number");
         return ThreadLocalRandom.current().nextInt(min, max + 1);
