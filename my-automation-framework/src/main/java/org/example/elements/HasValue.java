@@ -1,7 +1,5 @@
 package org.example.elements;
 
-public interface HasValue {
-    String getValue();
-
-    void setValue(String value);
+public interface HasValue<T> extends Readable<T> {
+    void setValue(T value);
 }
