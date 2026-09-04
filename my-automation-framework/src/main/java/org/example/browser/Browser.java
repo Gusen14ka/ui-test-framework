@@ -21,6 +21,10 @@ public enum Browser {
     }
 
     public WebDriver createDriver(ConfigManager config) {
-        return driverFactory.apply(config);
+        var driver = driverFactory.apply(config);
+        if (config.isMaximizeWindow()) {
+            driver.manage().window().maximize();
+        }
+        return driver;
     }
 }

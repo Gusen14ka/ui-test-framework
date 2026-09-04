@@ -1,21 +1,22 @@
 {
   "baseUrl": "https://demoqa.com/",
   "timeout": 15,
-  "browser": "chrome",
+  "browser": "firefox",
+  "maximizeWindow": true,
   "randomStringLength": 5,
+  "randomIntMin": 0,
+  "randomIntMax": 100,
 
   "chromeSchema": {
     "arguments": [
       "--incognito",
-      "--start-maximized",
       "--accept-lang=en"
     ]
   },
 
   "firefoxSchema": {
     "arguments": [
-      "-private",
-      "--start-maximized"
+      "-private"
     ],
     "preferences": {
       "intl.accept_languages": "en"

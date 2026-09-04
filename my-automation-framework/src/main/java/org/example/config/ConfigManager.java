@@ -17,18 +17,21 @@ public class ConfigManager {
     private String baseUrl;
     private int timeout;
     private String browser;
+    private boolean maximizeWindow;
     private int randomStringLength;
+    private int randomIntMin;
+    private int randomIntMax;
     private ChromeSchema chromeSchema;
     private FirefoxSchema firefoxSchema;
+
+    private ConfigManager() {
+        JsonUtility.readTo(this, CONFIG_FILE_PATH);
+    }
 
     public static ConfigManager getInstance() {
         if (instance == null) {
             instance = new ConfigManager();
         }
         return instance;
-    }
-
-    private ConfigManager() {
-        JsonUtility.readTo(this, CONFIG_FILE_PATH);
     }
 }

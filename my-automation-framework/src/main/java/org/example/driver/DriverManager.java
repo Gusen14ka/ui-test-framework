@@ -8,14 +8,14 @@ public class DriverManager {
 
     private static WebDriver driver;
 
+    private DriverManager() {
+    }
+
     public static WebDriver getDriver() {
         if (driver == null) {
             driver = DriverFactory.create();
         }
         return driver;
-    }
-
-    private DriverManager() {
     }
 
     public static void quite() {
