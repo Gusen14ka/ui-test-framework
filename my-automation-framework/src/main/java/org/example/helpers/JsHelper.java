@@ -11,6 +11,8 @@ public final class JsHelper {
     public static void scrollToElement(WebElement element) {
         Log.write(LOG_NAME, "Scrolling to element");
         ((JavascriptExecutor) DriverManager.getDriver())
-                .executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
+                .executeScript(
+                        "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
+                        element);
     }
 }
