@@ -22,7 +22,7 @@ public enum Browser {
 
     public WebDriver createDriver(ConfigManager config) {
         var driver = driverFactory.apply(config);
-        if (config.isMaximizeWindow()) {
+        if (config.getCommonConfigSchema().maximizeWindow()) {
             driver.manage().window().maximize();
         }
         return driver;

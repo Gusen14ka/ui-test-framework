@@ -3,6 +3,7 @@ package org.example.config;
 import lombok.AccessLevel;
 import lombok.Getter;
 import org.example.config.schemas.ChromeSchema;
+import org.example.config.schemas.CommonConfigSchema;
 import org.example.config.schemas.FirefoxSchema;
 import org.example.utils.JsonUtility;
 
@@ -14,13 +15,7 @@ public class ConfigManager {
     @Getter(AccessLevel.NONE)
     private static ConfigManager instance;
 
-    private String baseUrl;
-    private int timeout;
-    private String browser;
-    private boolean maximizeWindow;
-    private int randomStringLength;
-    private int randomIntMin;
-    private int randomIntMax;
+    private CommonConfigSchema commonConfigSchema;
     private ChromeSchema chromeSchema;
     private FirefoxSchema firefoxSchema;
 

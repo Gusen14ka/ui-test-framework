@@ -7,7 +7,7 @@ import org.openqa.selenium.WebDriver;
 public class DriverFactory {
     public static WebDriver create() {
         var config = ConfigManager.getInstance();
-        return Browser.valueOf(config.getBrowser()
+        return Browser.valueOf(config.getCommonConfigSchema().browser()
                 .toUpperCase()).createDriver(config);
     }
 }

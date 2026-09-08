@@ -1,11 +1,13 @@
 {
-  "baseUrl": "https://demoqa.com/",
-  "timeout": 15,
-  "browser": "firefox",
-  "maximizeWindow": true,
-  "randomStringLength": 5,
-  "randomIntMin": 0,
-  "randomIntMax": 100,
+  "commonConfigSchema": {
+    "baseUrl": "https://demoqa.com/",
+    "timeout": 15,
+    "browser": "chrome",
+    "maximizeWindow": true,
+    "randomStringLength": 5,
+    "randomIntMin": 0,
+    "randomIntMax": 100
+  },
 
   "chromeSchema": {
     "arguments": [

@@ -20,7 +20,7 @@ public final class WaitHelper {
     private static WebDriverWait getWait() {
         return new WebDriverWait(DriverManager.getDriver(),
                 Duration.ofSeconds(
-                        ConfigManager.getInstance().getTimeout()));
+                        ConfigManager.getInstance().getCommonConfigSchema().timeout()));
     }
 
     public static WebElement untilElementToBeClickable(By locator) {
@@ -58,7 +58,7 @@ public final class WaitHelper {
 
     public static <T extends Comparable<? super T>> void untilValueReached(Supplier<T> currentValueSupplier,
                                                                            T targetValue) {
-        long deadline = System.currentTimeMillis() + Duration.ofSeconds(ConfigManager.getInstance().getTimeout()).toMillis();
+        long deadline = System.currentTimeMillis() + Duration.ofSeconds(ConfigManager.getInstance().getCommonConfigSchema().timeout()).toMillis();
 
         while (System.currentTimeMillis() < deadline) {
             if (currentValueSupplier.get().compareTo(targetValue) >= 0) {

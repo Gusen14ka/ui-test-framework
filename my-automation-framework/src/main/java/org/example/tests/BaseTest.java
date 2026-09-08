@@ -9,7 +9,7 @@ public interface BaseTest {
     @BeforeMethod
     default void beforeMethod() {
         DriverManager.getDriver()
-                .get(ConfigManager.getInstance().getBaseUrl());
+                .get(ConfigManager.getInstance().getCommonConfigSchema().baseUrl());
     }
 
     @AfterMethod(alwaysRun = true)

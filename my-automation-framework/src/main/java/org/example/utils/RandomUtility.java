@@ -11,7 +11,7 @@ public final class RandomUtility {
     private static final String DIGITS = "0123456789";
 
     public static String getRandomString() {
-        int length = ConfigManager.getInstance().getRandomStringLength();
+        int length = ConfigManager.getInstance().getCommonConfigSchema().randomStringLength();
         return getRandomString(length);
     }
 
@@ -26,8 +26,8 @@ public final class RandomUtility {
     }
 
     public static int getRandomInt() {
-        return getRandomInt(ConfigManager.getInstance().getRandomIntMin(),
-                ConfigManager.getInstance().getRandomIntMax());
+        return getRandomInt(ConfigManager.getInstance().getCommonConfigSchema().randomIntMin(),
+                ConfigManager.getInstance().getCommonConfigSchema().randomIntMax());
     }
 
     public static int getRandomInt(int min, int max) {
