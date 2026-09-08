@@ -52,7 +52,7 @@ public class SliderProgressBarTest implements BaseTest {
         Log.write(LOG_NAME, "4. Opening progress bar page");
         menuform.openProgressBarPage();
         ProgressBarPage progressBarPage = new ProgressBarPage();
-        Assert.assertTrue(menuform.isIdentified(),
+        Assert.assertTrue(progressBarPage.isIdentified(),
                 "ProgressBar page is not opened");
 
         Log.write(LOG_NAME, "5-6. Testing progress bar");
