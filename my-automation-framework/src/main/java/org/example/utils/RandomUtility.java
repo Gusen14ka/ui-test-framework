@@ -10,6 +10,9 @@ public final class RandomUtility {
     private static final String EN_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final String DIGITS = "0123456789";
 
+    private RandomUtility() {
+    }
+
     public static String getRandomString() {
         int length = ConfigManager.getInstance().getCommonConfigSchema().randomStringLength();
         return getRandomString(length);

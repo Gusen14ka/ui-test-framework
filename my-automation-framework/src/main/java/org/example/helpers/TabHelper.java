@@ -11,12 +11,12 @@ import java.util.Set;
 public final class TabHelper {
     private static final String LOG_NAME = "Tab Helper";
 
+    private TabHelper() {
+    }
+
     private static final List<String> HISTORY = new ArrayList<>();
     private static int currentIndex = -1;
     private static Set<String> handlesBeforeOpen = Set.of();
-
-    private TabHelper() {
-    }
 
     public static void captureHandles() {
         Log.write(LOG_NAME, "Capturing handles");

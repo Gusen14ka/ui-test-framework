@@ -17,6 +17,9 @@ import java.util.function.Supplier;
 public final class WaitHelper {
     private static final String LOG_NAME = "Wait Helper";
 
+    private WaitHelper() {
+    }
+
     private static WebDriverWait getWait() {
         return new WebDriverWait(DriverManager.getDriver(),
                 Duration.ofSeconds(

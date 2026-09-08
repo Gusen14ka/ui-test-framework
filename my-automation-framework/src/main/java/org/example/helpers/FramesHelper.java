@@ -8,6 +8,9 @@ import org.openqa.selenium.WebElement;
 public final class FramesHelper {
     private static final String LOG_NAME = "Frames Helper";
 
+    private FramesHelper() {
+    }
+
     public static void switchToFrame(By frame) {
         Log.write(LOG_NAME, "Switching to other frame");
         WebElement element = DriverManager.getDriver().findElement(frame);
