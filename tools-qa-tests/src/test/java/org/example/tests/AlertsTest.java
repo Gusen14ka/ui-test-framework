@@ -11,7 +11,7 @@ import org.example.utils.RandomUtility;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class AlertsTest implements BaseTest {
+public class AlertsTest extends BaseTest {
     private static final String LOG_NAME = "Alerts Test";
 
     @Test

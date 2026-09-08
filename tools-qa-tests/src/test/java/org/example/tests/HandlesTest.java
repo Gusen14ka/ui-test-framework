@@ -7,7 +7,7 @@ import org.example.pageobjects.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class HandlesTest implements BaseTest {
+public class HandlesTest extends BaseTest {
     private static final String LOG_NAME = "Handles Test";
 
     @Test

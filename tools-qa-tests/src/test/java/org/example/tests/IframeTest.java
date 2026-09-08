@@ -10,7 +10,7 @@ import org.example.pageobjects.pages.NestedFramesPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class IframeTest implements BaseTest {
+public class IframeTest extends BaseTest {
     private static final String LOG_NAME = "Iframe Test";
 
     @Test

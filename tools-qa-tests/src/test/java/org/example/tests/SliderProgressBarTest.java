@@ -11,7 +11,7 @@ import org.example.utils.RandomUtility;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class SliderProgressBarTest implements BaseTest {
+public class SliderProgressBarTest extends BaseTest {
     private static final String LOG_NAME = "Slider, Progress Bar Test";
 
     @Test

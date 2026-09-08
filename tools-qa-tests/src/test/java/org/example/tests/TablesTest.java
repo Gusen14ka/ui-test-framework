@@ -13,7 +13,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 
-public class TablesTest implements BaseTest {
+public class TablesTest extends BaseTest {
     private static final String LOG_NAME = "Tables Test";
 
     @Test(dataProvider = "tablesTestData",

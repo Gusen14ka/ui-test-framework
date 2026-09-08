@@ -5,15 +5,15 @@ import org.example.driver.DriverManager;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
-public interface BaseTest {
+public abstract class BaseTest {
     @BeforeMethod
-    default void beforeMethod() {
+    void beforeMethod() {
         DriverManager.getDriver()
                 .get(ConfigManager.getInstance().getCommonConfigSchema().baseUrl());
     }
 
     @AfterMethod(alwaysRun = true)
-    default void afterMethod() {
+    void afterMethod() {
         DriverManager.quit();
     }
 }
