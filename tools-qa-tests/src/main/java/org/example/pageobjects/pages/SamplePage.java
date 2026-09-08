@@ -4,6 +4,6 @@ import org.example.forms.BaseForm;
 
 public class SamplePage extends BaseForm {
     public SamplePage() {
-        super("//*[@id = 'sampleHeading']", "Sample page");
+        super("//*[@id='sampleHeading']", "Sample page");
     }
 }

@@ -10,7 +10,7 @@ public class NestedFramesPage extends BaseForm {
     private final By childFrameLocator = By.tagName("iframe");
 
     public NestedFramesPage() {
-        super("//*[@class='text-center' and contains(text(), 'Nested')]", "Nested Frames page");
+        super("//*[@class='text-center' and contains(text(),'Nested')]", "Nested Frames page");
     }
 
     public String getParentFrameText() {

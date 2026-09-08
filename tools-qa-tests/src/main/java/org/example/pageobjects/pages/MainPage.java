@@ -4,7 +4,7 @@ import org.example.elements.TextElement;
 import org.example.forms.BaseForm;
 
 public class MainPage extends BaseForm {
-    private final String bodyButtonTemplate = "//a[contains(@href, '%s')]";
+    private final String bodyButtonTemplate = "//a[contains(@href,'%s')]";
     private final TextElement alertsFrameAndWindowsButton
             = new TextElement(bodyButtonTemplate.formatted("alerts"),
             "Alerts, Frame & Windows button");

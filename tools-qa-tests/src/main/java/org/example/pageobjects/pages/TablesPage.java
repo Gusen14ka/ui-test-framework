@@ -11,7 +11,7 @@ import java.util.stream.IntStream;
 
 public class TablesPage extends BaseForm {
     private static final String addButtonLocator = "//button[@id='addNewRecordButton']";
-    private final String deleteButtonLocatorTemplate = "(//*[@class=\"action-buttons\"]//*[contains(@id, 'delete')])[%d]";
+    private final String deleteButtonLocatorTemplate = "(//*[@class=\"action-buttons\"]//*[contains(@id,'delete')])[%d]";
     private final TextElement addButton = new TextElement(addButtonLocator, "Add New Record button");
     private final Table table = new Table("//table", "Table");
 

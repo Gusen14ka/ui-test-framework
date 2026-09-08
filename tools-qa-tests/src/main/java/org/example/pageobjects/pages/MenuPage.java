@@ -9,7 +9,7 @@ public class MenuPage extends BaseForm {
     private final MenuForm menuForm = new MenuForm();
 
     public MenuPage() {
-        super("//*[contains(text(), 'select')]", "Menu page");
+        super("//*[contains(text(),'select')]", "Menu page");
     }
 
 }
