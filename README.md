@@ -98,9 +98,9 @@ mvn test
 mvn -pl tools-qa-tests -am "-Dtest=<Название тестового класса>" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-Запуск только модуля с тестами:
+Флаг для включения логирования в консоль:
 
 ```bash
-mvn -pl tools-qa-tests -am test
+-DCONSOLE_LOGGING=true
 ```
 
