@@ -18,7 +18,7 @@ public class DriverManager {
         return driver;
     }
 
-    public static void quite() {
+    public static void quit() {
         if (driver != null) {
             driver.quit();
             driver = null;

@@ -14,6 +14,6 @@ public interface BaseTest {
 
     @AfterMethod(alwaysRun = true)
     default void afterMethod() {
-        DriverManager.quite();
+        DriverManager.quit();
     }
 }
