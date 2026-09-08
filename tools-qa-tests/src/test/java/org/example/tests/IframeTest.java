@@ -15,14 +15,14 @@ public class IframeTest implements BaseTest {
 
     @Test
     public void iframeTest() {
-        Log.write(LOG_NAME, "Start testing");
+        Log.write(LOG_NAME, "0. Start testing");
 
-        Log.write(LOG_NAME, "Opening Main page");
+        Log.write(LOG_NAME, "1. Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
-        Log.write(LOG_NAME, "Opening Nested Frames page");
+        Log.write(LOG_NAME, "2.1. Opening Nested Frames page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -40,7 +40,7 @@ public class IframeTest implements BaseTest {
 
         var data = TestData.getInstance().getIframeTestSchema();
 
-        Log.write(LOG_NAME, "Testing Nested Frames page");
+        Log.write(LOG_NAME, "2.2. Testing Nested Frames page");
         String parentFrameText = nestedFramesPage.getParentFrameText();
         Assert.assertTrue(parentFrameText.contains(data.parentFrameText()),
                 "Text '%s' is not on page".formatted(data.parentFrameText()));
@@ -49,7 +49,7 @@ public class IframeTest implements BaseTest {
         Assert.assertTrue(childFrameText.contains(data.childFrameText()),
                 "Text '%s' is not on page".formatted(data.childFrameText()));
 
-        Log.write(LOG_NAME, "Testing Frames page");
+        Log.write(LOG_NAME, "3. Testing Frames page");
         menuForm.openFramesPage();
         FramesPage framesPage = new FramesPage();
         Assert.assertTrue(framesPage.isIdentified(),

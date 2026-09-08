@@ -16,14 +16,14 @@ public class AlertsTest implements BaseTest {
 
     @Test
     public void alertsTest() {
-        Log.write(LOG_NAME, "Start testing");
+        Log.write(LOG_NAME, "0. Start testing");
 
-        Log.write(LOG_NAME, "Opening Main page");
+        Log.write(LOG_NAME, "1. Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
-        Log.write(LOG_NAME, "Opening Alerts page");
+        Log.write(LOG_NAME, "2. Opening Alerts page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -41,7 +41,7 @@ public class AlertsTest implements BaseTest {
 
         var data = TestData.getInstance().getAlertsTestSchema();
 
-        Log.write(LOG_NAME, "Testing common alert");
+        Log.write(LOG_NAME, "3-4. Testing common alert");
         alertsPage.clickAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Alert is not present");
@@ -52,7 +52,7 @@ public class AlertsTest implements BaseTest {
         Assert.assertFalse(AlertHelper.isAlertPresent(),
                 "Alert is still present");
 
-        Log.write(LOG_NAME, "Testing confirm alert");
+        Log.write(LOG_NAME, "5-6. Testing confirm alert");
         alertsPage.clickConfirmAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Confirm alert is not present");
@@ -66,7 +66,7 @@ public class AlertsTest implements BaseTest {
         Assert.assertEquals(alertsPage.getConfirmResult(),
                 data.confirmAlertResultText(), "Confirm alert result's text is incorrect");
 
-        Log.write(LOG_NAME, "Testing prompt alert");
+        Log.write(LOG_NAME, "7-8. Testing prompt alert");
         alertsPage.clickPromptAlertButton();
         Assert.assertTrue(AlertHelper.isAlertPresent(),
                 "Prompt alert is not present");

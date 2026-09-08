@@ -19,14 +19,14 @@ public class TablesTest implements BaseTest {
     @Test(dataProvider = "tablesTestData",
             dataProviderClass = TablesTestDataProvider.class)
     public void tablesTest(RowTableTestSchema data) {
-        Log.write(LOG_NAME, "Start testing");
+        Log.write(LOG_NAME, "0. Start testing");
 
-        Log.write(LOG_NAME, "Opening Main page");
+        Log.write(LOG_NAME, "1. Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
-        Log.write(LOG_NAME, "Opening Web Tables page");
+        Log.write(LOG_NAME, "2. Opening Web Tables page");
         mainPage.clickElementsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -42,7 +42,7 @@ public class TablesTest implements BaseTest {
         Assert.assertTrue(tablesPage.isIdentified(),
                 "Tables page is not opened");
 
-        Log.write(LOG_NAME, "Adding test data");
+        Log.write(LOG_NAME, "3-4. Adding test data");
         tablesPage.clickAddNewRecordButton();
         RegistrationForm registrationForm = new RegistrationForm();
         Assert.assertTrue(registrationForm.isIdentified(),
@@ -53,7 +53,7 @@ public class TablesTest implements BaseTest {
         Assert.assertTrue(registrationForm.isRegistrationFormClosed(),
                 "Registration form is not closed");
 
-        Log.write(LOG_NAME, "Checking added test data");
+        Log.write(LOG_NAME, "4. Checking added test data");
         var tableAfterAdd = tablesPage.getRows(TestData.getInstance().getTablesTestSchemas().columns());
         Assert.assertTrue(tableAfterAdd.contains(data),
                 "Added data is not in the table");
@@ -61,7 +61,7 @@ public class TablesTest implements BaseTest {
         int recordCountAfterAdd = tablesPage.getRecordCount();
         int numberOfAddedRow = tableAfterAdd.indexOf(data);
 
-        Log.write(LOG_NAME, "Deleting test data");
+        Log.write(LOG_NAME, "5. Deleting test data");
         tablesPage.deleteRow(numberOfAddedRow);
         var tableAfterDelete = tablesPage.getRows(TestData.getInstance().getTablesTestSchemas().columns());
         Assert.assertFalse(tableAfterDelete.contains(data),

@@ -12,14 +12,14 @@ public class HandlesTest implements BaseTest {
 
     @Test
     public void handlesTest() {
-        Log.write(LOG_NAME, "Start testing");
+        Log.write(LOG_NAME, "0. Start testing");
 
-        Log.write(LOG_NAME, "Opening Main page");
+        Log.write(LOG_NAME, "1. Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
-        Log.write(LOG_NAME, "Opening Browser Windows page");
+        Log.write(LOG_NAME, "2. Opening Browser Windows page");
         mainPage.clickAlertsFrameAndWindowsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -35,7 +35,7 @@ public class HandlesTest implements BaseTest {
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
 
-        Log.write(LOG_NAME, "Opening new Tab");
+        Log.write(LOG_NAME, "3. Opening new Tab");
         TabHelper.captureHandles();
         browserWindowsPage.clickNewTabButton();
         TabHelper.switchToNewTab();
@@ -44,19 +44,19 @@ public class HandlesTest implements BaseTest {
         Assert.assertTrue(samplePage.isIdentified(),
                 "Sample page is not opened");
 
-        Log.write(LOG_NAME, "Closing new Tab");
+        Log.write(LOG_NAME, "4. Closing new Tab");
         TabHelper.closeCurrentTab();
         TabHelper.switchToPreviousTab();
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
 
-        Log.write(LOG_NAME, "Opening Links page");
+        Log.write(LOG_NAME, "5. Opening Links page");
         menuForm.openLinksPage();
         LinksPage linksPage = new LinksPage();
         Assert.assertTrue(linksPage.isIdentified(),
                 "Links page is not opened");
 
-        Log.write(LOG_NAME, "Clicking Home link");
+        Log.write(LOG_NAME, "6. Clicking Home link");
         TabHelper.captureHandles();
         linksPage.clickHomeLink();
         TabHelper.switchToNewTab();

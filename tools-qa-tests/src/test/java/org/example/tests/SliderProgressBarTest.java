@@ -16,14 +16,14 @@ public class SliderProgressBarTest implements BaseTest {
 
     @Test
     public void sliderProgressBarTest() {
-        Log.write(LOG_NAME, "Start testing");
+        Log.write(LOG_NAME, "0. Start testing");
 
-        Log.write(LOG_NAME, "Opening Main page");
+        Log.write(LOG_NAME, "1. Opening Main page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 
-        Log.write(LOG_NAME, "Opening Slider page");
+        Log.write(LOG_NAME, "2. Opening Slider page");
         mainPage.clickWidgetsButton();
 
         MenuPage menuPage = new MenuPage();
@@ -41,7 +41,7 @@ public class SliderProgressBarTest implements BaseTest {
 
         var data = TestData.getInstance().getSliderProgressBarTestSchema();
 
-        Log.write(LOG_NAME, "Testing slider");
+        Log.write(LOG_NAME, "3. Testing slider");
         int targetVal = RandomUtility.getRandomInt();
         sliderPage.setSliderValue(targetVal);
         Assert.assertEquals(
@@ -49,13 +49,13 @@ public class SliderProgressBarTest implements BaseTest {
                 sliderPage.getSliderValue(),
                 "Displayed slider value is not correct");
 
-        Log.write(LOG_NAME, "Opening progress bar page");
+        Log.write(LOG_NAME, "4. Opening progress bar page");
         menuform.openProgressBarPage();
         ProgressBarPage progressBarPage = new ProgressBarPage();
         Assert.assertTrue(menuform.isIdentified(),
                 "ProgressBar page is not opened");
 
-        Log.write(LOG_NAME, "Testing progress bar");
+        Log.write(LOG_NAME, "5-6. Testing progress bar");
         progressBarPage.clickStartStopButton();
         progressBarPage.stopAtValue(data.progressBarTargetValue());
         int actualValue = progressBarPage.getProgressValue();
