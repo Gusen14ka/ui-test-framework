@@ -10,7 +10,7 @@ public class Input extends BaseElement {
     public String getValue() {
         Log.write(name, "Get value");
         return getVisibleElement()
-                .getDomProperty("value");
+                .getDomProperty(AttributesAndDomProperties.VALUE.getName());
     }
 
     public void setValue(String value) {

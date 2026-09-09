@@ -10,8 +10,10 @@ public class IntSlider extends BaseElement {
 
     public void setValue(int targetValue) {
         Log.write(name, "Setting value");
-        int min = Integer.parseInt(getVisibleElement().getDomProperty("min"));
-        int max = Integer.parseInt(getVisibleElement().getDomProperty("max"));
+        int min = Integer.parseInt(getVisibleElement()
+                .getDomProperty(AttributesAndDomProperties.MIN.getName()));
+        int max = Integer.parseInt(getVisibleElement()
+                .getDomProperty(AttributesAndDomProperties.MAX.getName()));
 
         if (targetValue < min || targetValue > max) {
             throw new IllegalArgumentException(

@@ -10,6 +10,8 @@ public class ProgressBar extends BaseElement {
 
     public Integer getValue() {
         Log.write(name, "Getting value");
-        return Integer.parseInt(getVisibleElement().getAttribute("aria-valuenow"));
+        return Integer.parseInt(getVisibleElement()
+                .getAttribute(AttributesAndDomProperties
+                        .ARIA_VALUENOW.getName()));
     }
 }
