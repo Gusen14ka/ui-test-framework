@@ -21,6 +21,24 @@ public abstract class BaseElement {
         this.name = name;
     }
 
+    protected WebElement getVisibleElement() {
+        return WaitHelper.untilVisibilityOfElement(locator);
+    }
+
+    protected void sendKeys(CharSequence... keys) {
+        Log.write(getName(), "Sending keys");
+        WebElement element = WaitHelper.untilPresenceOfElement(getLocator());
+        JsHelper.scrollToElement(element);
+        WaitHelper.untilElementToBeClickable(getLocator()).sendKeys(keys);
+    }
+
+    protected void clear() {
+        Log.write(getName(), "Clearing element");
+        WebElement element = WaitHelper.untilPresenceOfElement(getLocator());
+        JsHelper.scrollToElement(element);
+        WaitHelper.untilElementToBeClickable(getLocator()).clear();
+    }
+
     public boolean isPresent() {
         Log.write(name, "Checking if present");
         try {
@@ -44,8 +62,8 @@ public abstract class BaseElement {
         WaitHelper.untilElementToBeClickable(locator).click();
     }
 
-    protected WebElement getVisibleElement() {
-        return WaitHelper.untilVisibilityOfElement(locator);
+    public String getText() {
+        Log.write(name, "Getting text");
+        return getVisibleElement().getText();
     }
-
 }

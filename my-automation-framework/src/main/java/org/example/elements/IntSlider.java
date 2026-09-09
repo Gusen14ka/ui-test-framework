@@ -3,19 +3,12 @@ package org.example.elements;
 import org.example.logger.Log;
 import org.openqa.selenium.Keys;
 
-public class IntSlider extends BaseElement implements Typeable, HasValue<Integer> {
+public class IntSlider extends BaseElement {
     public IntSlider(String locator, String name) {
         super(locator, name);
     }
 
-    @Override
-    public Integer getValue() {
-        Log.write(name, "Getting value");
-        return Integer.parseInt(getVisibleElement().getAttribute("value"));
-    }
-
-    @Override
-    public void setValue(Integer targetValue) {
+    public void setValue(int targetValue) {
         Log.write(name, "Setting value");
         int min = Integer.parseInt(getVisibleElement().getDomProperty("min"));
         int max = Integer.parseInt(getVisibleElement().getDomProperty("max"));
