@@ -5,6 +5,7 @@ import org.example.data.schemas.RowTableTestSchema;
 import org.example.dataproviders.TablesTestDataProvider;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
+import org.example.pageobjects.forms.MenuOption;
 import org.example.pageobjects.forms.RegistrationForm;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.pages.MenuPage;
@@ -37,7 +38,7 @@ public class TablesTest extends BaseTest {
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
-        menuForm.openWebTablesPage();
+        menuForm.open(MenuOption.WEB_TABLES);
         TablesPage tablesPage = new TablesPage();
         Assert.assertTrue(tablesPage.isIdentified(),
                 "Tables page is not opened");

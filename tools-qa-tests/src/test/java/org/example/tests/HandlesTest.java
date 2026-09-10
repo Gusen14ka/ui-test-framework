@@ -3,6 +3,7 @@ package org.example.tests;
 import org.example.helpers.TabHelper;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
+import org.example.pageobjects.forms.MenuOption;
 import org.example.pageobjects.pages.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -30,7 +31,7 @@ public class HandlesTest extends BaseTest {
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
-        menuForm.openBrowserWindowsPage();
+        menuForm.open(MenuOption.BROWSER_WINDOWS);
         BrowserWindowsPage browserWindowsPage = new BrowserWindowsPage();
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
@@ -51,7 +52,7 @@ public class HandlesTest extends BaseTest {
                 "Browser windows page is not opened");
 
         Log.write(LOG_NAME, "5. Opening Links page");
-        menuForm.openLinksPage();
+        menuForm.open(MenuOption.LINKS);
         LinksPage linksPage = new LinksPage();
         Assert.assertTrue(linksPage.isIdentified(),
                 "Links page is not opened");

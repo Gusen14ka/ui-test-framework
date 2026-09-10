@@ -3,6 +3,7 @@ package org.example.tests;
 import org.example.data.TestData;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
+import org.example.pageobjects.forms.MenuOption;
 import org.example.pageobjects.pages.FramesPage;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.pages.MenuPage;
@@ -33,7 +34,7 @@ public class IframeTest extends BaseTest {
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
-        menuForm.openNestedFramesPage();
+        menuForm.open(MenuOption.NESTED_FRAMES);
         NestedFramesPage nestedFramesPage = new NestedFramesPage();
         Assert.assertTrue(nestedFramesPage.isIdentified(),
                 "Nested frames page is not opened");
@@ -50,7 +51,7 @@ public class IframeTest extends BaseTest {
                 "Text '%s' is not on page".formatted(data.childFrameText()));
 
         Log.write(LOG_NAME, "3. Testing Frames page");
-        menuForm.openFramesPage();
+        menuForm.open(MenuOption.FRAMES);
         FramesPage framesPage = new FramesPage();
         Assert.assertTrue(framesPage.isIdentified(),
                 "Frames page is not opened");

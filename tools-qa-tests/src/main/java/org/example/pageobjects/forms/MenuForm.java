@@ -6,64 +6,33 @@ import org.example.forms.BaseForm;
 
 public class MenuForm extends BaseForm {
     private static final String ACCORDION_OPTION_TEMPLATE = "//a[contains(@href,'%s')]";
-    private static final String ACCORDION_HEADER_TEMPLATE = "%s//ancestor::*[@class='element-group']//*[@class='group-header']".formatted(ACCORDION_OPTION_TEMPLATE);
-    private static final String alertsFrameWindowsHeaderLocator = String.format(ACCORDION_HEADER_TEMPLATE, "alerts");
+    private static final String ACCORDION_CATEGORY_TEMPLATE = "%s//ancestor::*[@class='element-group']//*[@class='group-header']".formatted(ACCORDION_OPTION_TEMPLATE);
+    private static final String alertsFrameWindowsCategoryLocator = String.format(ACCORDION_CATEGORY_TEMPLATE, "alerts");
 
-    private final TextElement alertsFrameWindowsHeader = new TextElement(alertsFrameWindowsHeaderLocator, "Alerts Frame and Windows Header");
-    private final TextElement alertsButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "alerts"), "Alerts button");
-    private final TextElement nestedFramesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "nestedframes"), "Nested Frames button");
-    private final TextElement framesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "frames"), "Frames button");
-    private final TextElement browserWindowsButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "browser"), "Browser Windows button");
-
-    private final TextElement elementsHeader = new TextElement(String.format(ACCORDION_HEADER_TEMPLATE, "webtables"), "Elements Header");
-    private final TextElement webTablesButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "webtables"), "Web tables button");
-    private final TextElement linksButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "links"), "Links button");
-
-    private final TextElement widgetsHeader = new TextElement(String.format(ACCORDION_HEADER_TEMPLATE, "slider"), "Widgets Header");
-    private final TextElement sliderButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "slider"), "Slider button");
-    private final TextElement progressBarButton = new TextElement(String.format(ACCORDION_OPTION_TEMPLATE, "progress-bar"), "ProgressBar button");
 
 
     public MenuForm() {
-        super(alertsFrameWindowsHeaderLocator, "Widget Page");
+        super(alertsFrameWindowsCategoryLocator, "Widget Page");
     }
 
-    private void clickOption(BaseElement header, BaseElement option) {
+    private void clickOption(BaseElement category, BaseElement option) {
         if (!option.isVisible()) {
-            header.click();
+            category.click();
         }
         option.click();
     }
 
-    public void openAlertsPage() {
-        clickOption(alertsFrameWindowsHeader, alertsButton);
-    }
+    public void open(MenuOption option) {
+        TextElement category = new TextElement(
+                String.format(ACCORDION_CATEGORY_TEMPLATE, option.getHref()),
+                option.getCategory().getName()
+        );
 
-    public void openNestedFramesPage() {
-        clickOption(alertsFrameWindowsHeader, nestedFramesButton);
-    }
+        TextElement button = new TextElement(
+                String.format(ACCORDION_OPTION_TEMPLATE, option.getHref()),
+                option.getLogName()
+        );
 
-    public void openFramesPage() {
-        clickOption(alertsFrameWindowsHeader, framesButton);
-    }
-
-    public void openWebTablesPage() {
-        clickOption(elementsHeader, webTablesButton);
-    }
-
-    public void openBrowserWindowsPage() {
-        clickOption(alertsFrameWindowsHeader, browserWindowsButton);
-    }
-
-    public void openLinksPage() {
-        clickOption(elementsHeader, linksButton);
-    }
-
-    public void openSliderPage() {
-        clickOption(widgetsHeader, sliderButton);
-    }
-
-    public void openProgressBarPage() {
-        clickOption(widgetsHeader, progressBarButton);
+        clickOption(category, button);
     }
 }

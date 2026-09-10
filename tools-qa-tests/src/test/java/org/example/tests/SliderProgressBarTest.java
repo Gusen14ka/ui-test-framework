@@ -3,6 +3,7 @@ package org.example.tests;
 import org.example.data.TestData;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
+import org.example.pageobjects.forms.MenuOption;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.pages.MenuPage;
 import org.example.pageobjects.pages.ProgressBarPage;
@@ -34,7 +35,7 @@ public class SliderProgressBarTest extends BaseTest {
         Assert.assertTrue(menuform.isIdentified(),
                 "Menu form is not opened");
 
-        menuform.openSliderPage();
+        menuform.open(MenuOption.SLIDER);
         SliderPage sliderPage = new SliderPage();
         Assert.assertTrue(sliderPage.isIdentified(),
                 "Slider page is not opened");
@@ -50,7 +51,7 @@ public class SliderProgressBarTest extends BaseTest {
                 "Displayed slider value is not correct");
 
         Log.write(LOG_NAME, "4. Opening progress bar page");
-        menuform.openProgressBarPage();
+        menuform.open(MenuOption.PROGRESS_BAR);
         ProgressBarPage progressBarPage = new ProgressBarPage();
         Assert.assertTrue(progressBarPage.isIdentified(),
                 "ProgressBar page is not opened");

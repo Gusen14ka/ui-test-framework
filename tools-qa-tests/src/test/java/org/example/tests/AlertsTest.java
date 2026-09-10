@@ -4,6 +4,7 @@ import org.example.data.TestData;
 import org.example.helpers.AlertHelper;
 import org.example.logger.Log;
 import org.example.pageobjects.forms.MenuForm;
+import org.example.pageobjects.forms.MenuOption;
 import org.example.pageobjects.pages.AlertsPage;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.pages.MenuPage;
@@ -34,7 +35,7 @@ public class AlertsTest extends BaseTest {
         Assert.assertTrue(menuForm.isIdentified(),
                 "Menu form is not opened");
 
-        menuForm.openAlertsPage();
+        menuForm.open(MenuOption.ALERTS);
         AlertsPage alertsPage = new AlertsPage();
         Assert.assertTrue(alertsPage.isIdentified(),
                 "Alerts page is not opened");
