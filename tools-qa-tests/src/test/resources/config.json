@@ -1,7 +1,9 @@
 {
   "commonConfigSchema": {
     "baseUrl": "https://demoqa.com/",
-    "timeout": 15,
+    "commonTimeout": 15,
+    "fastProgressBarTimeout": 60,
+    "fastProgressBarPollPeriod": 100,
     "browser": "chrome",
     "maximizeWindow": true,
     "randomStringLength": 5,

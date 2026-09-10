@@ -2,7 +2,9 @@ package org.example.config.schemas;
 
 public record CommonConfigSchema(
         String baseUrl,
-        int timeout,
+        int commonTimeout,
+        int fastProgressBarTimeout,
+        int fastProgressBarPollPeriod,
         String browser,
         boolean maximizeWindow,
         int randomStringLength,

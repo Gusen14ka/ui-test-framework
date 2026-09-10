@@ -1,5 +1,6 @@
 package org.example.pageobjects.pages;
 
+import org.example.config.ConfigManager;
 import org.example.elements.ProgressBar;
 import org.example.elements.TextElement;
 import org.example.forms.BaseForm;
@@ -15,7 +16,9 @@ public class ProgressBarPage extends BaseForm {
     }
 
     public void stopAtValue(int targetValue) {
-        WaitHelper.untilValueReached(progressBar::getValue, targetValue);
+        int timeoutSeconds = ConfigManager.getInstance().getCommonConfigSchema().fastProgressBarTimeout();
+        int periodMillis = ConfigManager.getInstance().getCommonConfigSchema().fastProgressBarPollPeriod();
+        WaitHelper.untilValueReached(progressBar::getValue, targetValue, timeoutSeconds, periodMillis);
         clickStartStopButton();
     }
 

@@ -37,17 +37,14 @@ public class HandlesTest extends BaseTest {
                 "Browser windows page is not opened");
 
         Log.write(LOG_NAME, "3. Opening new Tab");
-        TabHelper.captureHandles();
-        browserWindowsPage.clickNewTabButton();
-        TabHelper.switchToNewTab();
+        TabHelper.actionWithTabChange(browserWindowsPage::clickNewTabButton);
 
         SamplePage samplePage = new SamplePage();
         Assert.assertTrue(samplePage.isIdentified(),
                 "Sample page is not opened");
 
         Log.write(LOG_NAME, "4. Closing new Tab");
-        TabHelper.closeCurrentTab();
-        TabHelper.switchToPreviousTab();
+        TabHelper.closeTabAndSwitchToPrevious();
         Assert.assertTrue(browserWindowsPage.isIdentified(),
                 "Browser windows page is not opened");
 
@@ -58,9 +55,7 @@ public class HandlesTest extends BaseTest {
                 "Links page is not opened");
 
         Log.write(LOG_NAME, "6. Clicking Home link");
-        TabHelper.captureHandles();
-        linksPage.clickHomeLink();
-        TabHelper.switchToNewTab();
+        TabHelper.actionWithTabChange(linksPage::clickHomeLink);
         Assert.assertTrue(mainPage.isIdentified(),
                 "Main page is not opened");
 

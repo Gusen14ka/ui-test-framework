@@ -5,10 +5,12 @@ import org.example.driver.DriverManager;
 import org.example.logger.Log;
 import org.example.logger.LogLevel;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -23,7 +25,7 @@ public final class WaitHelper {
     private static WebDriverWait getWait() {
         return new WebDriverWait(DriverManager.getDriver(),
                 Duration.ofSeconds(
-                        ConfigManager.getInstance().getCommonConfigSchema().timeout()));
+                        ConfigManager.getInstance().getCommonConfigSchema().commonTimeout()));
     }
 
     public static WebElement untilElementToBeClickable(By locator) {
@@ -60,15 +62,17 @@ public final class WaitHelper {
     }
 
     public static <T extends Comparable<? super T>> void untilValueReached(Supplier<T> currentValueSupplier,
-                                                                           T targetValue) {
-        long deadline = System.currentTimeMillis() + Duration.ofSeconds(ConfigManager.getInstance().getCommonConfigSchema().timeout()).toMillis();
-
-        while (System.currentTimeMillis() < deadline) {
-            if (currentValueSupplier.get().compareTo(targetValue) >= 0) {
-                return;
-            }
+                                                                           T targetValue,
+                                                                           int timeoutSeconds,
+                                                                           int periodMillis) {
+        try {
+            new FluentWait<>(currentValueSupplier)
+                    .withTimeout(Duration.ofSeconds(timeoutSeconds))
+                    .pollingEvery(Duration.ofMillis(periodMillis))
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(value -> value.get().compareTo(targetValue) >= 0);
+        } catch (TimeoutException e) {
+            throw new TimeoutException("Progress bar has not reached the target value", e);
         }
-
-        throw new TimeoutException("Progress bar has not reached the target value");
     }
 }
