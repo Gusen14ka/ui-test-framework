@@ -1,6 +1,5 @@
 package org.example.elements;
 
-import lombok.Getter;
 import org.example.driver.DriverManager;
 import org.example.helpers.JsHelper;
 import org.example.helpers.WaitHelper;
@@ -11,7 +10,6 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
-@Getter
 public abstract class BaseElement {
     protected final By locator;
     protected final String name;
@@ -26,17 +24,17 @@ public abstract class BaseElement {
     }
 
     protected void sendKeys(CharSequence... keys) {
-        Log.write(getName(), "Sending keys");
-        WebElement element = WaitHelper.untilPresenceOfElement(getLocator());
+        Log.write(name, "Sending keys");
+        WebElement element = WaitHelper.untilPresenceOfElement(locator);
         JsHelper.scrollToElement(element);
-        WaitHelper.untilElementToBeClickable(getLocator()).sendKeys(keys);
+        WaitHelper.untilElementToBeClickable(locator).sendKeys(keys);
     }
 
     protected void clear() {
-        Log.write(getName(), "Clearing element");
-        WebElement element = WaitHelper.untilPresenceOfElement(getLocator());
+        Log.write(name, "Clearing element");
+        WebElement element = WaitHelper.untilPresenceOfElement(locator);
         JsHelper.scrollToElement(element);
-        WaitHelper.untilElementToBeClickable(getLocator()).clear();
+        WaitHelper.untilElementToBeClickable(locator).clear();
     }
 
     public boolean isPresent() {
